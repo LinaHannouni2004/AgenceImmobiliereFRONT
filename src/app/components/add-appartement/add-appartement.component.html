@@ -1,0 +1,67 @@
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg mt-10">
+  <h2 class="text-3xl font-bold text-center text-primary mb-6">🏗️ Ajouter un Appartement</h2>
+
+  <form (ngSubmit)="addAppartement()" class="space-y-4">
+    <div>
+      <label class="block font-medium mb-1">Titre :</label>
+      <input type="text" [(ngModel)]="newAppartement.title" name="title" required
+             class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-primary outline-none">
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Description :</label>
+      <textarea [(ngModel)]="newAppartement.description" name="description"
+                class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-primary outline-none"></textarea>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block font-medium mb-1">Ville :</label>
+        <input type="text" [(ngModel)]="newAppartement.city" name="city"
+               class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-primary outline-none">
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Loyer (MAD) :</label>
+        <input type="number" [(ngModel)]="newAppartement.rent" name="rent"
+               class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-primary outline-none">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block font-medium mb-1">Nombre de chambres :</label>
+        <input type="number" [(ngModel)]="newAppartement.rooms" name="rooms" min="1"
+               class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-primary outline-none">
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Statut :</label>
+        <select [(ngModel)]="newAppartement.status" name="status"
+                class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-primary outline-none">
+          <option value="DISPONIBLE">Disponible</option>
+          <option value="LOUEE">Louée</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Photo (URL) :</label>
+      <input type="text" [(ngModel)]="newAppartement.urlPhoto" name="urlPhoto"
+             class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-primary outline-none">
+    </div>
+
+    <div class="flex justify-between mt-6">
+    <button 
+  type="submit"
+  class="bg-blue-400 hover:bg-blue-600 text-white font-medium px-5 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
+>
+  💾 Enregistrer
+</button>
+
+      <button type="button" (click)="cancel()"
+              class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-5 py-2 rounded-md shadow">
+              
+        ↩️ Annuler
+      </button>
+    </div>
+  </form>
+</div>

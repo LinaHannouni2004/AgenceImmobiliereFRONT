@@ -1,0 +1,90 @@
+<div class="min-h-screen flex justify-center items-center bg-gray-50 py-10 px-5">
+  <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-3xl animate-fade-in">
+
+    <!-- Titre -->
+    <h2 class="text-2xl font-bold text-blue-700 text-center mb-6 border-b pb-2">
+      ✏️ Modifier l'appartement
+    </h2>
+
+    <form (ngSubmit)="updateAppartement()" class="space-y-5">
+      <!-- Titre -->
+      <div>
+        <label class="block text-gray-700 font-semibold mb-1">Titre :</label>
+        <input type="text" [(ngModel)]="appartement.title" name="title" required
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label class="block text-gray-700 font-semibold mb-1">Description :</label>
+        <textarea [(ngModel)]="appartement.description" name="description" rows="3"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+      </div>
+
+      <!-- Adresse & Ville -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1">Adresse :</label>
+          <input type="text" [(ngModel)]="appartement.address" name="address"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1">Ville :</label>
+          <input type="text" [(ngModel)]="appartement.city" name="city"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Chambres & Loyer -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1">Nombre de chambres :</label>
+          <input type="number" [(ngModel)]="appartement.rooms" name="rooms" min="1"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1">Loyer (MAD) :</label>
+          <input type="number" [(ngModel)]="appartement.rent" name="rent" required
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Statut -->
+      <div>
+        <label class="block text-gray-700 font-semibold mb-1">Statut :</label>
+        <select [(ngModel)]="appartement.status" name="status"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          <option value="DISPONIBLE">Disponible 🟢</option>
+          <option value="LOUEE">Louée 🔴</option>
+        </select>
+      </div>
+
+      <!-- Photo -->
+      <div>
+        <label class="block text-gray-700 font-semibold mb-1">Photo (URL) :</label>
+        <input type="text" [(ngModel)]="appartement.urlPhoto" name="urlPhoto"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      </div>
+
+      <!-- Prévisualisation dynamique -->
+      <div *ngIf="appartement.urlPhoto" class="mt-4 text-center">
+        <img [src]="appartement.urlPhoto" alt="Aperçu" class="rounded-xl shadow-md max-h-64 mx-auto border">
+      </div>
+
+      <!-- Actions -->
+      <div class="flex justify-between items-center mt-8">
+        <button type="button" (click)="goBack()"
+          class="flex items-center gap-2 bg-gray-200 text-gray-800 px-5 py-2.5 rounded-lg shadow hover:bg-gray-300 transition">
+          ⬅️ Annuler
+        </button>
+
+        <button type="submit"
+          class="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-lg shadow hover:bg-blue-700 transition">
+          💾 Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

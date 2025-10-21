@@ -1,0 +1,69 @@
+
+<nav class="bg-white shadow-md py-4 mb-6 border-b border-gray-200">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6">
+    <div class="flex items-center space-x-2">
+      <span class="text-2xl">🏡</span>
+      <h1 class="text-2xl font-bold text-primary">Agence Immo Lina</h1>
+    </div>
+    <div class="space-x-6 text-lg font-medium">
+      <a routerLink="/appartements" routerLinkActive="text-blue-600" class="hover:text-blue-500 transition">Liste</a>
+      <a routerLink="/appartements/add" routerLinkActive="text-blue-600" class="hover:text-blue-500 transition">Ajouter</a>
+      <a routerLink="/a-propos" routerLinkActive="text-blue-600" class="hover:text-blue-500 transition">À propos</a>
+    </div>
+  </div>
+</nav>
+
+<div class="max-w-7xl mx-auto p-6">
+  <h1 class="text-4xl font-bold text-primary text-center mb-10">🏠 Agence Immobilière</h1>
+
+  <div class="flex justify-between mb-6">
+   
+   <button 
+  (click)="goToAddPage()" 
+  class="bg-blue-400 hover:bg-blue-600 text-white px-5 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
+>
+  ➕ Ajouter un Appartement
+</button>
+
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div *ngFor="let app of appartements" 
+     class="bg-white rounded-xl shadow-lg overflow-hidden transition transform hover:scale-105 duration-300">
+      <img [src]="app.urlPhoto" alt="Photo appartement" class="w-full h-56 object-cover">
+
+      <div class="p-5 space-y-2">
+        <h3 class="text-2xl font-semibold text-gray-800">{{ app.title }}</h3>
+        <p class="text-gray-600 text-sm">{{ app.description }}</p>
+        <p><strong>🏙️ Ville :</strong> {{ app.city }}</p>
+        <p><strong>💰 Loyer :</strong> <span class="text-primary font-bold">{{ app.rent }} MAD</span></p>
+        <p>
+          <strong>📦 Statut :</strong>
+          <span [ngClass]="{
+            'text-accent font-semibold': app.status === 'DISPONIBLE',
+            'text-red-600 font-semibold': app.status === 'LOUEE'
+          }">{{ app.status }}</span>
+        </p>
+      </div>
+
+      <div class="flex justify-around bg-gray-50 p-3 border-t">
+        <button (click)="deleteAppartement(app.id)" 
+                class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md">
+          🗑️ Supprimer
+        </button>
+        <a [routerLink]="['/appartements/edit', app.id]" 
+           class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md">
+          ✏️ Modifier
+        </a>
+        <a [routerLink]="['/appartements', app.id]" 
+           class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md">
+          👁️ Détails
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="text-center py-4 text-gray-500 text-sm">
+  © 2025 Lina Hannouni — Agence Immobilière
+</footer>
